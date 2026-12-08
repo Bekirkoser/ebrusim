@@ -12,11 +12,11 @@ window.EbruI18n = (() => {
             moveTitle: 'Move the Paint',
             moveHelp: 'Hold the left mouse button and drag. With Camera, pinch thumb + index finger and move.',
             dropTitle: 'Drop Paint',
-            dropHelp: 'Right-click once to add a drop in your selected color. With Camera, pinch thumb + middle finger.',
+            dropHelp: 'Right-click once to add a drop. Scroll up/down or drag the middle mouse button vertically to resize it. With Camera, pinch thumb + middle finger.',
             colorTitle: 'Pick a Color',
             colorHelp: 'Choose a swatch or make a custom color in the Paint Color palette.',
             customizeTitle: 'Customize',
-            customizeHelp: 'Use the panel on the right to tune the flow, background, and capture.',
+            customizeHelp: 'Use the toolbar and left sliders for drop size, flow, background and capture. The eye hides the interface.',
             quality: 'quality', high: 'high', medium: 'medium', low: 'low', veryLow: 'very low',
             resolution: 'sim resolution', diffusion: 'velocity diffusion', pressure: 'pressure',
             vorticity: 'vorticity', radius: 'splat radius', dropSize: 'drop size (%)', shading: 'shading', colorful: 'colorful',
@@ -55,11 +55,11 @@ window.EbruI18n = (() => {
             moveTitle: 'Boyayı Hareket Ettir',
             moveHelp: 'Sol fare tuşunu basılı tutup sürükle. Kamerayla kullanırken başparmağınla işaret parmağını birleştir ve elini hareket ettir.',
             dropTitle: 'Boya Damlat',
-            dropHelp: 'Seçtiğin renkte bir damla eklemek için bir kez sağ tıkla. Kamerayla kullanırken başparmağınla orta parmağını birleştir.',
+            dropHelp: 'Boya damlatmak için sağ tıkla. Boyutu değiştirmek için fare tekerleğini çevir veya orta tuşu basılı tutup dikey sürükle. Kamerayla başparmağınla orta parmağını birleştir.',
             colorTitle: 'Renk Seç',
             colorHelp: 'Boya Rengi paletinden bir renk seç veya kendi rengini oluştur.',
             customizeTitle: 'Özelleştir',
-            customizeHelp: 'Akışı, arka planı ve görüntü kaydını sağdaki panelden ayarla.',
+            customizeHelp: 'Üst araç çubuğunu ve soldaki kaydırıcıları kullan. Göz simgesiyle arayüzü gizle.',
             quality: 'kalite', high: 'yüksek', medium: 'orta', low: 'düşük', veryLow: 'çok düşük',
             resolution: 'simülasyon çözünürlüğü', diffusion: 'hız sönümlemesi', pressure: 'basınç',
             vorticity: 'girdap', radius: 'damla yarıçapı', dropSize: 'damla boyutu (%)', shading: 'gölgelendirme', colorful: 'çok renkli',
@@ -97,8 +97,8 @@ window.EbruI18n = (() => {
             moveHelp: 'Slide one finger across the canvas to push the paint. Dragging does not add new paint.',
             dropTitle: 'Tap to Add Paint',
             dropHelp: 'Briefly tap the canvas once to add a drop in your selected color. Lift your finger before the next tap.',
-            colorHelp: 'Tap a color in the bottom palette. Swipe the color row to see more, or pick a custom color.',
-            customizeHelp: 'Open Controls at the top for flow and capture settings. Use the eye button to hide or show all panels.'
+            colorHelp: 'Open Colors in the top toolbar and choose a swatch or a custom color.',
+            customizeHelp: 'Use the left sliders and top toolbar to adjust paint, flow and capture. The eye hides or shows the interface.'
         },
         tr: {
             helpLead: 'Dokunarak boya ekle · sürükleyerek it',
@@ -106,8 +106,8 @@ window.EbruI18n = (() => {
             moveHelp: 'Parmağını ebru alanında sürükleyerek boyayı hareket ettir. Sürükleme yeni boya eklemez.',
             dropTitle: 'Dokunarak Boya Ekle',
             dropHelp: 'Seçtiğin renkte bir damla eklemek için ebru alanına bir kez kısa dokun. Yeni damla için parmağını kaldırıp tekrar dokun.',
-            colorHelp: 'Alttaki paletten bir renge dokun. Diğer renkleri görmek için renk sırasını kaydır veya özel rengini seç.',
-            customizeHelp: 'Akış ve kayıt seçenekleri için üstteki Ayarları Aç düğmesine dokun. Göz simgesiyle tüm panelleri gizleyip gösterebilirsin.'
+            colorHelp: 'Üst araç çubuğundaki renk paletini aç ve bir renk seç veya özel rengini oluştur.',
+            customizeHelp: 'Damla boyutu için sol kaydırıcıları, akış ve kayıt için üst araç çubuğunu kullan. Göz simgesiyle arayüzü gizle veya göster.'
         }
     };
     const storageKey = 'ebru-language';
