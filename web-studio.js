@@ -74,7 +74,7 @@
     if(originalPaletteToggle)originalPaletteToggle.setAttribute('aria-expanded','true');
     function syncColor(){const value=root.style.getPropertyValue('--ebru-paint-color').trim()||'#c94b3c';color.style.setProperty('--chosen-color',value);hex.textContent=value.toUpperCase();describe(color,settingNames.colors()+' · '+value.toUpperCase());}
     new MutationObserver(syncColor).observe(root,{attributes:true,attributeFilter:['style']});
-    function closeAll(){panel.hidden=true;body.classList.remove('ws-colors-open');color.setAttribute('aria-expanded','false');Object.values(modeButtons).forEach(b=>b.setAttribute('aria-expanded','false'));}
+    function closeAll(){panel.hidden=true;if(body.classList.contains('ws-colors-open'))body.classList.remove('ws-colors-open');color.setAttribute('aria-expanded','false');Object.values(modeButtons).forEach(b=>b.setAttribute('aria-expanded','false'));}
     function displayValue(prop,value){return prop==='DROP_SIZE'?Math.round(value)+'%':prop==='SPLAT_RADIUS'?Math.round(value*100)+'%':String(Math.round(value*100)/100);}
     function syncField(input){const value=Number(config[input.dataset.property]);input.value=value;input.style.setProperty('--ws-fill',((value-Number(input.min))/(Number(input.max)-Number(input.min))*100)+'%');const shown=displayValue(input.dataset.property,value);input.setAttribute('aria-valuetext',shown);input.closest('label').querySelector('output').textContent=shown;}
     function sync(prop){for(const input of fields.get(prop)||[])if(input.isConnected)syncField(input);}
@@ -120,14 +120,14 @@
         // New fields become connected when the panel is displayed.
         for(const prop of fields.keys())sync(prop);
     }
-    function showSize(prop='DROP_SIZE'){clearTimeout(toastTimer);toast.textContent=(prop==='DROP_SIZE'?sizeLabel():radiusLabel())+' · '+displayValue(prop,config[prop]);toast.hidden=false;toastTimer=setTimeout(()=>{toast.hidden=true;},900);}
+    function showSize(prop='DROP_SIZE'){if(body.classList.contains('ebru-ui-hidden'))return;clearTimeout(toastTimer);toast.textContent=(prop==='DROP_SIZE'?sizeLabel():radiusLabel())+' · '+displayValue(prop,config[prop]);toast.hidden=false;toastTimer=setTimeout(()=>{toast.hidden=true;},900);}
     function adjustDrop(steps){const next=Math.max(25,Math.min(200,config.DROP_SIZE+steps*5));if(next!==config.DROP_SIZE){config.DROP_SIZE=next;sync('DROP_SIZE');}showSize();}
     // Scroll and middle-drag are scoped to the painting surface; settings retain native scrolling.
     surface.addEventListener('wheel',event=>{
         if(event.ctrlKey||event.metaKey||!event.deltaY)return;
         event.preventDefault();const amount=event.deltaY*(event.deltaMode===1?40:event.deltaMode===2?100:1);
         if(Math.sign(amount)!==Math.sign(wheelRemainder))wheelRemainder=0;
-        wheelRemainder+=amount;const ticks=Math.trunc(wheelRemainder/40);if(ticks){wheelRemainder-=ticks*40;adjustDrop(-Math.max(-3,Math.min(3,ticks)));}
+        wheelRemainder+=amount;const ticks=Math.trunc(wheelRemainder/40);if(ticks){wheelRemainder-=ticks*40;adjustDrop(-Math.sign(ticks));}
     },{passive:false});
     surface.addEventListener('mousedown',event=>{if(event.button!==1)return;event.preventDefault();middleDrag=event.clientY;showSize();},{capture:true});
     surface.addEventListener('auxclick',event=>{if(event.button===1)event.preventDefault();});
