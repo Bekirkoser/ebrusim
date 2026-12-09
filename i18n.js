@@ -110,12 +110,8 @@ window.EbruI18n = (() => {
             customizeHelp: 'Damla boyutu için sol kaydırıcıları, akış ve kayıt için üst araç çubuğunu kullan. Göz simgesiyle arayüzü gizle veya göster.'
         }
     };
-    const storageKey = 'ebru-language';
+    // Start every new page visit in English; the visitor may switch at any time.
     let language = 'en';
-    try {
-        const saved = localStorage.getItem(storageKey);
-        if (saved === 'en' || saved === 'tr') language = saved;
-    } catch { /* Language selection still works when storage is unavailable. */ }
 
     const t = key => (window.EbruDevice.touch && touchMessages[language][key]) || messages[language][key] || messages.en[key] || key;
     function apply(root = document) {
@@ -152,7 +148,6 @@ window.EbruI18n = (() => {
     function setLanguage(next) {
         if (next !== 'en' && next !== 'tr') return;
         language = next;
-        try { localStorage.setItem(storageKey, language); } catch { /* Optional persistence. */ }
         refresh();
     }
     document.querySelectorAll('[data-language]').forEach(button => {

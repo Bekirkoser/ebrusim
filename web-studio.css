@@ -71,8 +71,8 @@ html.ebru-web-studio {
 .ebru-web-studio body .ebru-color-palette.ws-panel .ebru-custom-color-label {height:42px;box-sizing:border-box;border-radius:10px;background:#ffffff07;color:var(--ws-text);justify-content:flex-start;padding:0 12px;}
 .ebru-web-studio body .ebru-color-palette.ws-panel .ebru-palette-actions button {min-height:40px;background:#ffffff05;border:1px solid #ffffff08;border-radius:9px;color:#d5cfdf;font:480 11px var(--ebru-ui-font);}
 .ws-hex {margin-left:auto;}
-.ebru-web-studio body .ebru-input-controls {right:calc(12px + var(--ws-right));bottom:calc(64px + var(--ws-bottom));z-index:1100;max-width:calc(100vw - 24px);}
-.ebru-web-studio .ebru-input-controls .ebru-camera-button,.ebru-web-studio .ebru-mouse-indicator,.ebru-web-studio .ebru-input-feedback {display:none!important;}
+.ebru-web-studio body .ebru-input-controls {right:calc(12px + var(--ws-right));bottom:calc(66px + var(--ws-bottom));z-index:1100;max-width:calc(100vw - 24px);flex-direction:column-reverse;align-items:flex-end;}
+.ebru-web-studio .ebru-mouse-indicator,.ebru-web-studio .ebru-input-feedback {display:none!important;}
 .ebru-web-studio body .ebru-input-controls .ebru-camera-status {position:relative!important;bottom:auto;right:auto;width:max-content;max-width:min(320px,80vw);text-align:right;}
 .ebru-web-studio .ws-eye {position:fixed;right:calc(12px + var(--ws-right));bottom:calc(12px + var(--ws-bottom));z-index:1900;width:44px;height:44px;border:1px solid #ffffff18;border-radius:12px;color:var(--ws-text);background:rgb(29 28 34 / 72%);}
 .ws-size-toast {position:fixed;z-index:1950;top:calc(var(--ws-bar-height) + var(--ws-top) + 10px);left:50%;transform:translateX(-50%);pointer-events:none;padding:8px 14px;border-radius:9px;background:#29282fee;color:var(--ws-text);font:550 12px var(--ebru-ui-font);white-space:nowrap;}
@@ -93,3 +93,8 @@ html.ebru-web-studio {
 @media(max-width:350px) {.ws-tool{width:32px;height:36px;}.ws-tool svg{width:20px;height:20px;}.ws-tools{gap:0;}.ws-color::after{width:23px;height:23px;}}
 @media(max-height:340px) {.ws-rail{gap:3px;padding:5px 0;}.ws-rail-control{gap:2px;}.ws-pause{height:24px;}.ws-rail-control input[type="range"]{min-height:12px;}}
 @media(prefers-reduced-transparency:reduce) {.ws-toolbar,.ws-rail,.ws-eye{background:#1d1c22!important;}}
+
+/* Keep the original camera control in its lower-right location and language in the top-right toolbar. */
+.ws-corner-languages {flex:none; margin-left:5px; padding:2px; gap:2px;}
+.ws-corner-languages .ws-language {font:600 11px var(--ebru-ui-font); min-width:30px; min-height:34px; padding:4px;}
+@media(max-width:350px) {.ws-corner-languages{margin-left:0;gap:1px;}.ws-corner-languages .ws-language{min-width:27px;padding:3px;}}

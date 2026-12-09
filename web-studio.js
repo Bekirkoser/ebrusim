@@ -53,7 +53,7 @@
     const settings=button(settingNames.settings(),'settings',()=>openPanel('settings'));
     const save=button(t('screenshot'),'save',()=>{closeAll();captureScreenshot();});
     const record=button(t('videoStart'),'record',()=>{closeAll();if(videoRecorder.state==='recording')videoRecorder.stop();else if(videoRecorder.state==='idle')videoRecorder.start();});
-    const cameraTool=button(camera.textContent,'camera',()=>{closeAll();camera.click();});
+    camera.addEventListener('click',closeAll);
     const guide=button(t('openHelp'),'help',()=>{closeAll();help.click();});
     const paint=button(settingNames.paint(),'paint',()=>openPanel('paint'));
     const water=button(settingNames.water(),'water',()=>openPanel('water'));
@@ -62,7 +62,14 @@
     const modeButtons={settings,paint,water};
     Object.values(modeButtons).forEach(b=>{b.setAttribute('aria-controls',panel.id);b.setAttribute('aria-expanded','false');});
     color.setAttribute('aria-controls','ws-colors');color.setAttribute('aria-expanded','false');
-    left.append(settings,save,record,cameraTool,guide);right.append(paint,water,color);
+    const languages=element('nav','ws-languages ws-corner-languages');
+    languages.setAttribute('aria-label',t('language'));
+    for(const code of ['en','tr']){
+        const b=button(code==='en'?'English':'Türkçe',null,()=>EbruI18n.setLanguage(code),'ws-language');
+        b.textContent=code.toUpperCase();b.lang=code;b.dataset.language=code;
+        b.setAttribute('aria-pressed',String(EbruI18n.language===code));languages.append(b);
+    }
+    left.append(settings,save,record,guide);right.append(paint,water,color,languages);
     toolbar.append(left,brand,right);
     // Reuse the live palette including its existing custom-color and persistence behavior.
     palette.id='ws-colors';palette.classList.add('ws-panel');
@@ -110,10 +117,6 @@
             select('SIM_RESOLUTION',t('resolution'),[32,64,128,256].map(n=>[n,String(n)]),initFramebuffers);
             checkbox('SHADING',t('shading'),updateKeywords);checkbox('TRANSPARENT',t('transparent'));
             action(t('clear'),()=>{if(confirm(L('Clear the canvas?','Tuval temizlensin mi?'))){clearPaint();closeAll();}},true);
-            section(L('Preferences','Tercihler'));
-            const languages=element('div','ws-languages');
-            for(const code of ['en','tr']){const b=button(code==='en'?'English':'Türkçe',null,()=>EbruI18n.setLanguage(code),'ws-language');b.textContent=code.toUpperCase();b.setAttribute('aria-pressed',String(EbruI18n.language===code));languages.append(b);}
-            const locale=element('div','ws-inline');const label=element('span');label.textContent=t('language');locale.append(label,languages);panel.append(locale);
             action(t('openHelp'),()=>{closeAll();help.click();});
         }
         panel.hidden=false;modeButtons[mode].setAttribute('aria-expanded','true');
@@ -140,8 +143,6 @@
     new MutationObserver(syncHidden).observe(body,{attributes:true,attributeFilter:['class']});
     function syncRecord(){const active=videoRecorder.state==='recording';const stopping=videoRecorder.state==='stopping';record.disabled=!videoRecorder.supported||stopping;record.setAttribute('aria-pressed',String(active));const seconds=videoRecorder.elapsedSeconds;const time=Math.floor(seconds/60).toString().padStart(2,'0')+':'+(seconds%60).toString().padStart(2,'0');describe(record,active?t('videoStop')+' · '+time:t(stopping?'videoSaving':'videoStart'));record.classList.toggle('ws-recording',active);record.dataset.time=active?time:'';const error=videoRecorder.errorKey;if(error){clearTimeout(toastTimer);toast.textContent=t(error);toast.hidden=false;toastTimer=setTimeout(()=>{toast.hidden=true;},3000);}}
     const previousRecordChange=videoRecorder.onStateChange;videoRecorder.onStateChange=()=>{previousRecordChange();syncRecord();};
-    function syncCamera(){describe(cameraTool,camera.textContent.trim());cameraTool.setAttribute('aria-pressed',String(camera.dataset.i18n==='cameraOn'));cameraTool.disabled=camera.disabled;}
-    new MutationObserver(syncCamera).observe(camera,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled','data-i18n']});
     const portrait=window.matchMedia('(orientation: portrait)');
     function syncOrientation(){const show=window.EbruDevice.touch&&portrait.matches&&!rotationDismissed&&!body.classList.contains('ebru-ui-hidden');orientation.hidden=!show;orientationText.textContent=L('For the best experience, rotate your phone to landscape.','Daha iyi bir deneyim için telefonunu yatay çevir.');describe(orientationClose,L('Dismiss','Kapat'));}
     portrait.addEventListener('change',()=>{if(!portrait.matches)rotationDismissed=false;syncOrientation();});
@@ -149,7 +150,7 @@
     function localize(){
         describe(settings,settingNames.settings());describe(paint,settingNames.paint());describe(water,settingNames.water());describe(save,t('screenshot'));describe(guide,t('openHelp'));describe(paletteClose,L('Close','Kapat'));paletteTitle.textContent=settingNames.colors();
         describe(sizeRail,sizeLabel());sizeRail.closest('label').querySelector('span').textContent=sizeLabel();describe(radiusRail,radiusLabel());radiusRail.closest('label').querySelector('span').textContent=radiusLabel();
-        left.setAttribute('aria-label',settingNames.settings());right.setAttribute('aria-label',L('Painting tools','Boyama araçları'));rail.setAttribute('aria-label',L('Quick adjustments','Hızlı ayarlar'));closeAll();syncColor();syncPause();syncRecord();syncCamera();syncOrientation();
+        left.setAttribute('aria-label',settingNames.settings());right.setAttribute('aria-label',L('Painting tools','Boyama araçları'));rail.setAttribute('aria-label',L('Quick adjustments','Hızlı ayarlar'));closeAll();syncColor();syncPause();syncRecord();languages.setAttribute('aria-label',t('language'));syncOrientation();
     }
     window.addEventListener('ebru-language-change',localize);
     // Keep the original eye toggle and camera status; no app services are imported.
