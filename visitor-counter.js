@@ -2,9 +2,9 @@
 
 // Background visitor counting; local storage prevents counting this browser twice.
 window.EbruVisitorCounter = class EbruVisitorCounter {
-    constructor(onChange = () => {}) {
+    constructor(onChange = () => {}, key = 'ebrusim-art-visitors-72860256b50144dab8f9ef3815be91a6') {
         this.onChange = onChange;
-        this.key = 'ebrusim-art-visitors-72860256b50144dab8f9ef3815be91a6';
+        this.key = key;
         this.storageKey = 'ebru-counted-' + this.key;
         this.count = null;
         this.error = false;
@@ -79,3 +79,22 @@ window.EbruVisitorCounter = class EbruVisitorCounter {
 // Start independently of dat.GUI and WebGL so hiding the UI never stops counting.
 window.ebruVisitorCounter = new EbruVisitorCounter();
 window.ebruVisitorCounter.start();
+
+// Independent daily unique-browser counts in Türkiye time. The lifetime key stays unchanged.
+// Date buckets contain aggregate counts only (no visitor IDs, IPs or individual timestamps).
+(() => {
+    const formatter = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    let daily = null;
+    function countToday() {
+        if (document.hidden) return;
+        const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(p => [p.type, p.value]));
+        const date = parts.year + '-' + parts.month + '-' + parts.day;
+        const key = window.ebruVisitorCounter.key + '-day-' + date;
+        if (!daily || daily.key !== key) daily = new EbruVisitorCounter(() => {}, key);
+        if (!daily.hasVisited()) void daily.load(true);
+    }
+    document.addEventListener('visibilitychange', countToday);
+    countToday();
+})();
